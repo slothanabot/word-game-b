@@ -1,0 +1,84 @@
+/* Chain Letter Rush — warm paper, big ink, one clear job per screen. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  background: #f6e8c8;
+  color: #2b2118;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex; justify-content: center;
+}
+#app { width: min(880px, 100%); padding: 18px 22px 28px; }
+header { text-align: center; border-bottom: 3px double #b3541e; padding-bottom: 10px; }
+h1 { margin: 0; font-size: 44px; letter-spacing: 1px; color: #8f2d0b; }
+.tagline { margin: 4px 0 0; font-style: italic; font-size: 17px; color: #6b4a2f; }
+#hud {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin: 14px 0; font-family: Verdana, sans-serif;
+}
+.pill {
+  background: #fff8e6; border: 2px solid #b3541e; border-radius: 999px;
+  padding: 7px 16px; font-size: 16px; font-weight: bold;
+}
+.pill small { font-weight: normal; color: #6b4a2f; }
+#timerbar { height: 12px; background: #e0cfa8; border-radius: 6px; overflow: hidden; margin: 0 0 14px; }
+#timerfill { height: 100%; width: 100%; background: #2e7d32; transition: width .3s linear; }
+.screen { display: none; }
+.screen.active { display: block; }
+.panel {
+  background: #fff8e6; border: 2px solid #8f2d0b; border-radius: 14px;
+  padding: 20px 24px; box-shadow: 0 4px 0 #d9c08a;
+}
+.panel h2 { margin: 0 0 10px; font-size: 28px; color: #8f2d0b; }
+.panel p, .panel li { font-size: 18px; line-height: 1.5; }
+.rules { margin: 10px 0; padding-left: 22px; }
+.rules li { margin: 6px 0; }
+.rules b { color: #8f2d0b; }
+.twist {
+  background: #ffe1b8; border-left: 6px solid #b3541e; padding: 10px 14px;
+  font-size: 18px; margin: 14px 0;
+}
+button {
+  font-family: Verdana, sans-serif; font-size: 18px; font-weight: bold;
+  background: #b3541e; color: #fff; border: none; border-radius: 10px;
+  padding: 12px 26px; cursor: pointer; box-shadow: 0 3px 0 #7a3410;
+}
+button:hover { background: #c96a2e; }
+button:active { transform: translateY(2px); box-shadow: none; }
+button.secondary { background: #2e7d32; box-shadow: 0 3px 0 #1b4d1f; }
+button.ghost { background: #fff8e6; color: #8f2d0b; border: 2px solid #8f2d0b; box-shadow: none; }
+.center { text-align: center; }
+#requiredBox { display: flex; align-items: center; gap: 18px; justify-content: center; margin: 6px 0 14px; }
+#requiredTile {
+  width: 84px; height: 84px; background: #8f2d0b; color: #ffe9c4;
+  font-size: 56px; font-weight: bold; display: flex; align-items: center;
+  justify-content: center; border-radius: 14px; box-shadow: 0 4px 0 #5d1d05;
+  font-family: Verdana, sans-serif; text-transform: uppercase;
+}
+#requiredText { font-size: 19px; max-width: 420px; text-align: left; line-height: 1.4; }
+#requiredText b { color: #8f2d0b; }
+#playRow { display: flex; gap: 10px; justify-content: center; margin: 10px 0; }
+#wordInput {
+  font-size: 24px; font-family: Verdana, sans-serif; padding: 10px 14px;
+  border: 3px solid #8f2d0b; border-radius: 10px; width: min(340px, 60vw);
+  background: #fff; text-transform: lowercase;
+}
+#wordInput:focus { outline: 3px solid #f0a35e; }
+#message { min-height: 30px; text-align: center; font-size: 19px; font-weight: bold; color: #2e7d32; margin: 6px 0; }
+#message.bad { color: #b71c1c; }
+#chainTitle { font-size: 18px; margin: 12px 0 6px; font-family: Verdana, sans-serif; }
+#chain {
+  display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px;
+  background: #fff; border: 2px dashed #b3541e; border-radius: 10px; padding: 10px;
+}
+.chainword {
+  background: #ffe1b8; border: 2px solid #b3541e; border-radius: 8px;
+  padding: 5px 12px; font-family: Verdana, sans-serif; font-size: 17px; font-weight: bold;
+}
+.chainword .arrow { color: #b3541e; margin-left: 8px; }
+#chainEmpty { color: #8a7a63; font-style: italic; font-size: 16px; }
+#hintRow { text-align: center; margin-top: 12px; font-size: 15px; color: #6b4a2f; }
+#endScore { font-size: 52px; font-weight: bold; color: #8f2d0b; margin: 4px 0; font-family: Verdana, sans-serif; }
+#endStats { font-size: 18px; line-height: 1.6; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+footer { text-align: center; margin-top: 16px; font-size: 14px; color: #8a7a63; font-family: Verdana, sans-serif; }
+kbd { background: #fff8e6; border: 1px solid #8a7a63; border-bottom-width: 3px; border-radius: 5px; padding: 1px 7px; font-family: Verdana, sans-serif; }
